@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAFShop7 | Sneaker Store Original &amp; Terpercaya</title>
+<style>
+:root{
+  --bg:#0b0b0d;
+  --panel:#151519;
+  --panel2:#1e1e25;
+  --orange:#ff681f;
+  --orange-hover:#ff7d3d;
+  --white:#f8f8fa;
+  --muted:#b4b4be;
+  --border:#2c2c35;
+  --success:#22c55e;
+  --danger:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Segoe UI',Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1140px,92%);margin:auto}
+
+/* HEADER & NAVIGASI */
+header{
+  min-height:74px;
+  background:rgba(13,13,17,0.94);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:25;
+}
+.header-inner{
+  min-height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.logo{
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:0.5px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  flex-shrink:0;
+}
+.logo span{color:var(--orange)}
+.logo-badge{
+  font-size:10px;
+  background:rgba(255,104,31,0.16);
+  color:var(--orange);
+  border:1px solid rgba(255,104,31,0.4);
+  padding:3px 8px;
+  border-radius:99px;
+  font-weight:800;
+  letter-spacing:0.9px;
+  white-space:nowrap;
+}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+nav.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  padding:5px;
+  border-radius:12px;
+}
+nav.nav-menu a{
+  font-size:13.5px;
+  color:#d6d6df;
+  font-weight:600;
+  padding:8px 13px;
+  border-radius:8px;
+  white-space:nowrap;
+  transition:all 0.2s ease;
+}
+nav.nav-menu a:hover,
+nav.nav-menu a.active{
+  color:#ffffff;
+  background:rgba(255,104,31,0.16);
+}
+nav.nav-menu a.active{
+  color:var(--orange);
+  font-weight:700;
+}
+.header-cart-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--orange);
+  color:#ffffff;
+  border:0;
+  border-radius:10px;
+  padding:9px 13px;
+  font-size:13px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:background 0.2s,transform 0.15s;
+}
+.header-cart-btn:hover{
+  background:var(--orange-hover);
+  transform:translateY(-1px);
+}
+.header-cart-pill{
+  background:rgba(0,0,0,0.28);
+  padding:1px 7px;
+  border-radius:99px;
+  font-size:12px;
+}
+.user-icon-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:42px;
+  height:42px;
+  padding:0 10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--white);
+  transition:all 0.2s ease;
+  flex-shrink:0;
+}
+.user-icon-btn:hover{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+.user-icon-btn.logged-in{
+  border-color:rgba(255,104,31,0.55);
+  background:rgba(255,104,31,0.15);
+  color:var(--orange);
+}
+.user-badge-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--success);
+  display:none;
+}
+.user-icon-btn.logged-in .user-badge-dot{
+  display:inline-block;
+}
+.user-handle-label{
+  font-size:12px;
+  font-weight:700;
+  max-width:74px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  display:none;
+}
+.user-icon-btn.logged-in .user-handle-label{
+  display:inline;
+}
+.menu-toggle{
+  display:none;
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--white);
+  font-size:20px;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.menu-toggle:hover{
+  border-color:var(--orange);
+  color:var(--orange);
+}
+
+/* HERO SECTION */
+.hero{padding:44px 0 24px}
+.hero-box{
+  padding:46px 6%;
+  border:1px solid #353540;
+  border-radius:20px;
+  background:radial-gradient(circle at top right,rgba(255,104,31,0.18),transparent 55%),linear-gradient(135deg,#22222a 0%,#121216 100%);
+  position:relative;
+  overflow:hidden;
+}
+.eyebrow,.section-heading small{color:var(--orange);font-weight:800;letter-spacing:2px;font-size:12px;display:inline-block;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,5.8vw,62px);line-height:1.1;margin:14px 0;font-weight:900;letter-spacing:1px}
+.hero h1 span{color:var(--orange)}
+.hero p{color:var(--muted);max-width:560px;margin-bottom:24px;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.primary-btn,.add-btn,.checkout-btn{background:var(--orange);color:white;border:0;border-radius:10px;padding:13px 20px;font-weight:700;transition:background 0.2s,transform 0.15s}
+.primary-btn:hover,.add-btn:hover,.checkout-btn:hover{background:var(--orange-hover);transform:translateY(-1px)}
+.secondary-btn{background:rgba(255,255,255,0.06);color:var(--white);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-weight:600;font-size:14px;transition:border-color 0.2s,color 0.2s}
+.secondary-btn:hover{border-color:var(--orange);color:var(--orange)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);max-width:620px}
+.stat-item strong{display:block;font-size:19px;color:var(--white)}
+.stat-item span{font-size:12px;color:var(--muted)}
+
+/* KEUNGGULAN TOKO / INFO SINGKAT */
+.features-strip{padding:10px 0 22px}
+.features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.feature-icon{width:38px;height:38px;border-radius:9px;background:rgba(255,104,31,0.14);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feature-card h3{font-size:14.5px;margin-bottom:3px;color:var(--white)}
+.feature-card p{font-size:12.5px;color:var(--muted);line-height:1.45}
+
+/* SECTION & BRAND FILTER */
+.section{padding:26px 0 46px;scroll-margin-top:84px}
+.section-heading{margin-bottom:18px}
+.section-heading h2{font-size:26px;margin-top:4px;font-weight:800}
+.section-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.brand-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.brand-btn{
+  background:var(--panel);
+  border:1.5px solid var(--border);
+  color:white;
+  padding:15px 16px;
+  border-radius:10px;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:700;
+  font-size:15px;
+  transition:all 0.2s;
+}
+.brand-btn.active,.brand-btn:hover{background:#2a180d;border-color:var(--orange);transform:translateY(-1px)}
+.brand-btn span:last-child{
+  color:var(--orange);
+  background:rgba(255,104,31,0.14);
+  padding:3px 9px;
+  border-radius:99px;
+  font-size:12px;
+}
+
+/* KATALOG PRODUK & PENCARIAN */
+.catalog-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;gap:12px;flex-wrap:wrap}
+.catalog-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.catalog-badge{background:var(--panel2);border:1px solid var(--border);padding:6px 12px;border-radius:99px;font-size:13px;color:var(--white);font-weight:600}
+.reset-filter-btn{
+  background:rgba(255,104,31,0.15);
+  color:var(--orange);
+  border:1px solid rgba(255,104,31,0.45);
+  padding:6px 12px;
+  border-radius:99px;
+  font-size:12.5px;
+  font-weight:700;
+  display:none;
+  transition:all 0.2s;
+}
+.reset-filter-btn:hover{background:var(--orange);color:#fff}
+
+.search-bar-wrap{
+  position:relative;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.search-input-box{
+  position:relative;
+  flex:1;
+}
+.search-icon{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:15px;
+  pointer-events:none;
+}
+.search-input{
+  width:100%;
+  padding:12px 38px 12px 40px;
+  background:var(--panel);
+  border:1.5px solid var(--border);
+  border-radius:11px;
+  color:var(--white);
+  font-size:14px;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.search-input::placeholder{color:var(--muted)}
+.search-input:focus{
+  outline:none;
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,104,31,0.15);
+}
+.clear-search-btn{
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  background:var(--panel2);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:2px 7px;
+  font-size:12px;
+  font-weight:700;
+  display:none;
+}
+.clear-search-btn:hover{color:#fff;border-color:var(--orange)}
+.empty-search-box{
+  grid-column:1/-1;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:36px 20px;
+  color:var(--muted);
+}
+.empty-search-box strong{display:block;color:var(--white);font-size:16px;margin-bottom:6px}
+
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform 0.22s,border-color 0.22s,box-shadow 0.22s;
+  animation:fadeIn 0.25s ease;
+}
+.product:hover{transform:translateY(-4px);border-color:rgba(255,104,31,0.65);box-shadow:0 12px 28px rgba(0,0,0,0.45)}
+.product-clickable{cursor:pointer;position:relative}
+.img-wrap{position:relative;background:#f5f5f7;overflow:hidden;border-bottom:1px solid var(--border)}
+.product img{width:100%;height:225px;object-fit:contain;display:block;padding:14px;transition:transform 0.25s ease}
+.product-clickable:hover img{transform:scale(1.05)}
+
+.brand-overlay-tag{
+  position:absolute;
+  top:11px;
+  left:11px;
+  background:#111115;
+  color:#ffffff;
+  border:1.5px solid var(--orange);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:0.8px;
+  padding:4px 10px;
+  border-radius:7px;
+  text-transform:uppercase;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  z-index:2;
+}
+.zoom-hint{
+  position:absolute;
+  bottom:10px;
+  right:10px;
+  background:rgba(17,17,21,0.85);
+  color:#fff;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:6px;
+  font-weight:600;
+}
+.product-info{padding:15px 16px 0}
+.product-brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.product-brand{
+  display:inline-block;
+  font-size:12px;
+  color:#ffffff;
+  background:var(--orange);
+  padding:3px 10px;
+  border-radius:6px;
+  font-weight:800;
+  letter-spacing:0.8px;
+  text-transform:uppercase;
+}
+.product-cat{font-size:11px;color:var(--muted);font-weight:600}
+.product h3{font-size:17.5px;margin:4px 0;color:var(--white);font-weight:800}
+.description{color:var(--muted);font-size:13px;line-height:1.45;margin-top:4px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin:12px 0 10px}
+.price{font-size:18px;font-weight:900;color:var(--orange)}
+.stock-tag{font-size:11px;color:var(--success);background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);padding:2px 8px;border-radius:99px;font-weight:700}
+.product-actions{padding:0 16px 16px}
+.product select{width:100%;padding:10px 12px;background:var(--panel2);color:white;border:1px solid var(--border);border-radius:8px;margin-bottom:10px;font-size:13px}
+.product select:focus{outline:none;border-color:var(--orange)}
+.add-btn{width:100%;font-size:14px}
+
+/* PANDUAN BELANJA & UKURAN */
+.guide-section{padding:36px 0;border-top:1px solid var(--border);scroll-margin-top:84px}
+.guide-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+.guide-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px}
+.guide-card h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.steps-list{display:grid;gap:12px}
+.step-item{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);padding:12px 14px;border-radius:10px;border:1px solid var(--border)}
+.step-num{background:var(--orange);color:#fff;font-weight:800;font-size:12px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-item strong{display:block;font-size:14px;margin-bottom:2px}
+.step-item p{font-size:12.5px;color:var(--muted)}
+.size-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.size-table th,.size-table td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--border)}
+.size-table th{background:var(--panel2);color:var(--orange);font-weight:800}
+.size-table tr:last-child td{border-bottom:none}
+
+/* ULASAN PELANGGAN */
+.reviews-section{padding:36px 0;border-top:1px solid var(--border);scroll-margin-top:84px}
+.reviews-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:20px;align-items:start}
+.review-form-card,.review-list-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px}
+.review-form-card h3,.review-list-card h3{font-size:18px;margin-bottom:12px}
+.review-group{margin-bottom:12px}
+.review-group label{display:block;font-size:13px;color:#d6d6df;margin-bottom:5px;font-weight:600}
+.review-group input,.review-group select,.review-group textarea{width:100%;padding:10px 12px;background:var(--panel2);color:var(--white);border:1px solid var(--border);border-radius:8px;font-size:13.5px}
+.review-group textarea{min-height:84px;resize:vertical}
+.review-group input:focus,.review-group select:focus,.review-group textarea:focus{outline:none;border-color:var(--orange)}
+.review-submit-btn{width:100%;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:14px;transition:background 0.2s}
+.review-submit-btn:hover{background:var(--orange-hover)}
+.reviews-feed{display:grid;gap:12px}
+.review-item{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:15px}
+.review-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.review-author{font-weight:800;font-size:14.5px;color:var(--white)}
+.review-shoe{font-size:12px;color:var(--orange);font-weight:700;margin-top:2px}
+.review-stars{color:#f59e0b;font-size:14px;letter-spacing:1px}
+.review-date{font-size:11.5px;color:var(--muted)}
+.review-comment{font-size:13.5px;color:#e2e2ea;line-height:1.55;margin-top:6px}
+@media(max-width:900px){.reviews-layout{grid-template-columns:1fr}}
+
+/* KONTAK & FOOTER */
+.contact{padding:42px 0;border-top:1px solid var(--border);scroll-margin-top:84px}
+.contact-box{padding:28px;background:var(--panel);border:1px solid var(--border);border-radius:14px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.contact-box p{color:var(--muted);margin-top:8px;font-size:14px}
+.contact-links{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.contact-social-link{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:10px;
+  padding:11px 16px;
+  font-size:14px;
+  font-weight:700;
+  transition:all 0.2s;
+}
+.contact-social-link:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-1px)}
+.social-svg{width:20px;height:20px;flex-shrink:0}
+.store-info-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:18px;font-size:13px}
+.store-info-box p{margin:0 0 8px;color:#ddd}
+.store-info-box p:last-child{margin-bottom:0}
+footer{text-align:center;padding:24px;background:#101013;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+
+.ig-checkout-btn{
+  width:100%;
+  margin:8px 0 10px;
+  padding:13px 16px;
+  background:linear-gradient(135deg,#833ab4 0%,#fd1d1d 55%,#fcb045 100%);
+  color:#ffffff;
+  border:0;
+  border-radius:10px;
+  font-weight:800;
+  font-size:13.5px;
+  transition:opacity 0.2s,transform 0.15s;
+}
+.ig-checkout-btn:hover{opacity:0.94;transform:translateY(-1px)}
+
+/* KERANJANG FLOATING (HANYA TAMPIL DI KATALOG) & PANEL */
+.cart-float{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:var(--orange);
+  color:white;
+  border:0;
+  border-radius:40px;
+  padding:14px 20px;
+  z-index:25;
+  font-weight:800;
+  box-shadow:0 8px 24px rgba(255,104,31,0.4);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(14px);
+  pointer-events:none;
+  transition:opacity 0.22s ease,transform 0.22s ease,visibility 0.22s ease;
+}
+.cart-float.visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:29}
+.cart-panel{display:none;position:fixed;right:0;top:0;width:min(460px,100%);height:100dvh;overflow-y:auto;background:#111115;border-left:1px solid var(--border);padding:22px;z-index:30}
+.cart-header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.close-btn{background:#292930;color:white;border:0;border-radius:7px;padding:8px 12px;font-weight:700}
+.cart-items{padding-top:15px}
+.empty-cart{text-align:center;padding:25px;color:var(--muted)}
+.cart-item{background:var(--panel);padding:14px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+.cart-item p{font-size:13px;color:var(--muted);margin-top:4px}
+.remove-btn{background:#49201b;color:#ffb0a5;border:0;padding:7px 11px;border-radius:6px;margin-top:8px;font-size:12px;font-weight:700}
+.cart-total{display:flex;justify-content:space-between;padding:17px 0;border-top:1px solid var(--border);font-weight:bold;font-size:16px}
+.cart-total strong{color:var(--orange);font-size:18px}
+.form-section{border-top:1px solid var(--border);padding-top:18px;margin-top:8px}
+.form-section h3{margin-bottom:13px;font-size:17px}
+.form-group{margin-bottom:13px}
+.form-group label{display:block;color:#ccc;font-size:13px;margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:11px;background:var(--panel2);border:1px solid #38383f;border-radius:8px;color:white}
+.form-group textarea{min-height:80px;resize:vertical}
+.payment-list{display:grid;gap:8px}
+.payment-option{display:flex;gap:10px;align-items:center;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;font-size:14px;cursor:pointer}
+.payment-option:has(input:checked){border-color:var(--orange);background:#28180f}
+.payment-option input{accent-color:var(--orange)}
+.checkout-btn{width:100%;margin:18px 0 10px;padding:14px}
+.note{text-align:center;font-size:11.5px;color:var(--muted)}
+
+/* MODAL DAFTAR AKUN & MASUK + GOOGLE PICKER */
+.auth-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  z-index:105;
+  justify-content:center;
+  align-items:center;
+  padding:14px;
+}
+.auth-card{
+  background:var(--panel);
+  border:1.5px solid #444452;
+  border-radius:16px;
+  max-width:420px;
+  width:100%;
+  max-height:90dvh;
+  overflow-y:auto;
+  padding:20px 22px 22px;
+  animation:fadeIn 0.2s ease;
+  box-shadow:0 20px 50px rgba(0,0,0,0.75);
+}
+.auth-modal-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.auth-required-banner{
+  background:rgba(255,104,31,0.14);
+  border:1px solid rgba(255,104,31,0.45);
+  color:#ffd4be;
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:14px;
+  display:none;
+}
+.auth-required-banner.show{display:block}
+.auth-error-msg{
+  background:rgba(239,68,68,0.14);
+  border:1px solid rgba(239,68,68,0.45);
+  color:#fca5a5;
+  border-radius:8px;
+  padding:9px 11px;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:12px;
+  display:none;
+}
+.auth-error-msg.show{display:block}
+.login-heading-wrap{
+  text-align:center;
+  margin-bottom:14px;
+}
+.login-heading-wrap h3{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:0.5px;
+  color:var(--white);
+  margin-bottom:4px;
+}
+.login-heading-wrap p{
+  font-size:12.5px;
+  color:var(--muted);
+  line-height:1.45;
+}
+.auth-mode-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  background:var(--panel2);
+  padding:4px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin-bottom:14px;
+}
+.auth-mode-tab{
+  padding:8px 10px;
+  border-radius:7px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:700;
+  transition:all 0.2s;
+}
+.auth-mode-tab.active{
+  background:var(--orange);
+  color:#ffffff;
+}
+.google-auth-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  background:#ffffff;
+  color:#18181b;
+  border:1px solid #d4d4d8;
+  border-radius:9px;
+  padding:11px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  transition:background 0.2s,transform 0.15s;
+}
+.google-auth-btn:hover{
+  background:#f4f4f5;
+  transform:translateY(-1px);
+}
+.auth-divider{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:14px 0;
+  color:var(--muted);
+  font-size:11.5px;
+  font-weight:600;
+}
+.auth-divider::before,
+.auth-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+.auth-field{margin-bottom:12px}
+.auth-field label{
+  display:block;
+  font-size:12.5px;
+  color:#e2e2ea;
+  margin-bottom:5px;
+  font-weight:600;
+}
+.auth-field label .req{color:var(--orange)}
+.auth-field input{
+  width:100%;
+  padding:10px 12px;
+  background:var(--panel2);
+  border:1px solid #38383f;
+  border-radius:8px;
+  color:var(--white);
+  font-size:13.5px;
+}
+.auth-field input::placeholder{color:#8c8c99}
+.auth-field input:focus{
+  outline:none;
+  border-color:var(--orange);
+}
+.password-input-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.password-input-wrap input{
+  padding-right:42px;
+}
+.toggle-pass-btn{
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  background:transparent;
+  border:0;
+  color:var(--muted);
+  width:30px;
+  height:30px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+}
+.toggle-pass-btn:hover{
+  color:var(--white);
+  background:rgba(255,255,255,0.06);
+}
+.forgot-pass-row{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:-4px;
+  margin-bottom:14px;
+}
+.forgot-pass-link{
+  background:none;
+  border:0;
+  color:var(--orange);
+  font-size:12px;
+  font-weight:600;
+  text-decoration:underline;
+  padding:0;
+}
+.forgot-pass-link:hover{color:var(--orange-hover)}
+.login-submit-btn{
+  width:100%;
+  background:var(--orange);
+  color:#ffffff;
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:800;
+  font-size:13.5px;
+  letter-spacing:0.6px;
+  text-transform:uppercase;
+  transition:background 0.2s;
+}
+.login-submit-btn:hover{background:var(--orange-hover)}
+.register-prompt{
+  text-align:center;
+  margin-top:14px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.register-prompt button{
+  background:none;
+  border:0;
+  color:var(--orange);
+  font-weight:700;
+  text-decoration:underline;
+  padding:0;
+}
+.register-prompt button:hover{color:var(--orange-hover)}
+
+/* TAMPILAN PILIH AKUN GOOGLE */
+.google-picker-box{
+  display:none;
+  background:#1c1c24;
+  border:1px solid #3c3c4a;
+  border-radius:12px;
+  padding:14px;
+}
+.google-picker-box.show{display:block}
+.google-picker-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:6px;
+  font-size:14px;
+  font-weight:800;
+  color:#fff;
+}
+.google-picker-sub{
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:12px;
+}
+.google-account-list{
+  display:grid;
+  gap:8px;
+  margin-bottom:12px;
+}
+.google-account-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-align:left;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 12px;
+  color:var(--white);
+  transition:border-color 0.2s,background 0.2s;
+}
+.google-account-item:hover{
+  border-color:#4285F4;
+  background:#242633;
+}
+.google-avatar{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#4285F4;
+  color:#fff;
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.google-acc-name{font-size:13px;font-weight:700;color:#fff;display:block}
+.google-acc-email{font-size:11.5px;color:var(--muted);display:block}
+.google-custom-form{
+  border-top:1px solid var(--border);
+  padding-top:10px;
+  margin-top:6px;
+}
+.google-custom-form label{
+  display:block;
+  font-size:11.5px;
+  color:#d6d6df;
+  margin-bottom:6px;
+  font-weight:600;
+}
+.google-custom-row{
+  display:flex;
+  gap:8px;
+}
+.google-custom-row input{
+  flex:1;
+  padding:9px 10px;
+  background:var(--panel);
+  border:1px solid #3c3c48;
+  border-radius:8px;
+  color:#fff;
+  font-size:12.5px;
+}
+.google-custom-row button{
+  background:#4285F4;
+  color:#fff;
+  border:0;
+  border-radius:8px;
+  padding:0 12px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.google-back-btn{
+  width:100%;
+  margin-top:10px;
+  background:#292932;
+  color:#e2e2ea;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.logged-in-box{
+  text-align:center;
+  padding:8px 4px;
+}
+.logged-in-box p{color:var(--muted);font-size:13.5px;margin:8px 0 16px}
+.logout-btn{
+  width:100%;
+  background:#49201b;
+  color:#ffb0a5;
+  border:1px solid rgba(255,176,165,0.25);
+  border-radius:10px;
+  padding:11px 14px;
+  font-weight:700;
+  font-size:13.5px;
+}
+
+/* MODAL DETAIL PRODUK (GAMBAR + DESKRIPSI + SPESIFIKASI) */
+.image-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:100;justify-content:center;align-items:center;padding:12px}
+.modal-card{
+  background:var(--panel);
+  border:1.5px solid #444452;
+  border-radius:16px;
+  max-width:480px;
+  width:100%;
+  max-height:88dvh;
+  overflow-y:auto;
+  position:relative;
+  animation:fadeIn 0.2s ease;
+  box-shadow:0 20px 50px rgba(0,0,0,0.75);
+}
+.modal-top-bar{
+  position:sticky;
+  top:0;
+  left:0;
+  right:0;
+  z-index:30;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px 14px;
+  background:rgba(21,21,25,0.97);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.modal-top-label{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.modal-img-box{background:#f5f5f7;padding:14px;position:relative;border-bottom:1px solid var(--border)}
+.modal-card img{width:100%;height:210px;object-fit:contain;display:block}
+.modal-body{padding:18px 20px 22px}
+.modal-brand{
+  display:inline-block;
+  font-size:12px;
+  color:#ffffff;
+  background:var(--orange);
+  padding:4px 11px;
+  border-radius:6px;
+  font-weight:800;
+  letter-spacing:0.8px;
+  text-transform:uppercase;
+}
+.modal-title{font-size:21px;margin:9px 0 4px;color:var(--white);font-weight:800}
+.modal-price{font-size:19px;font-weight:900;color:var(--orange);margin-bottom:10px}
+.modal-desc{color:#d2d2dc;font-size:13.5px;line-height:1.58;margin-bottom:13px}
+.modal-specs{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px 13px;margin-bottom:15px;font-size:12.5px;color:var(--muted)}
+.modal-specs div{margin-bottom:5px}
+.modal-specs div:last-child{margin-bottom:0}
+.modal-specs strong{color:var(--white)}
+.modal-order-row{display:flex;gap:10px}
+.modal-order-row select{flex:1;padding:11px;background:var(--panel2);color:#fff;border:1px solid var(--border);border-radius:8px}
+.modal-order-row button{flex:1.4}
+.modal-bottom-close{
+  width:100%;
+  margin-top:10px;
+  padding:11px;
+  background:#26262f;
+  color:#e4e4ec;
+  border:1px solid #3c3c47;
+  border-radius:8px;
+  font-size:13.5px;
+  font-weight:700;
+  transition:background 0.2s,color 0.2s;
+}
+.modal-bottom-close:hover{background:#343440;color:#fff}
+.image-modal .close-modal{
+  width:40px;
+  height:40px;
+  background:var(--orange);
+  color:#ffffff;
+  border:2px solid #ffffff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  font-weight:900;
+  line-height:1;
+  cursor:pointer;
+  flex-shrink:0;
+  box-shadow:0 4px 14px rgba(255,104,31,0.45);
+  transition:background 0.2s,transform 0.15s;
+}
+.image-modal .close-modal:hover{background:#e0530f;transform:scale(1.06)}
+
+/* TOAST NOTIFIKASI */
+.toast{
+  position:fixed;
+  top:88px;
+  left:50%;
+  transform:translateX(-50%) translateY(-16px);
+  background:#1c1c24;
+  color:#fff;
+  border:1.5px solid var(--orange);
+  padding:12px 18px;
+  border-radius:10px;
+  font-size:13.5px;
+  font-weight:700;
+  z-index:110;
+  opacity:0;
+  pointer-events:none;
+  transition:all 0.25s ease;
+  box-shadow:0 10px 26px rgba(0,0,0,0.5);
+  text-align:center;
+  max-width:90%;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* RESPONSIF TABLET & MOBILE */
+@media(max-width:950px){
+  .features-grid{grid-template-columns:1fr}
+  .guide-grid,.contact-box{grid-template-columns:1fr}
+  .menu-toggle{display:inline-flex}
+  nav.nav-menu{
+    display:none;
+    position:absolute;
+    top:74px;
+    left:4%;
+    right:4%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:4px;
+    background:#15151b;
+    border:1px solid #353542;
+    border-radius:14px;
+    padding:10px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.65);
+    z-index:40;
+  }
+  nav.nav-menu.open{display:flex}
+  nav.nav-menu a{
+    padding:11px 14px;
+    font-size:14px;
+  }
+}
+@media(max-width:750px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .product img{height:175px}
+  .brand-list{grid-template-columns:repeat(2,1fr)}
+  .hero-stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat-item strong{font-size:16px}
+}
+@media(max-width:520px){
+  .logo{font-size:19px}
+  .logo-badge{display:none}
+  .header-right{gap:6px}
+  .header-cart-btn{padding:8px 10px;font-size:12px}
+  .user-icon-btn{min-width:38px;height:38px;padding:0 8px}
+  .user-handle-label{display:none !important}
+  .hero-box{padding:32px 20px}
+  .products{gap:10px}
+  .product img{height:140px;padding:10px}
+  .brand-overlay-tag{font-size:10px;padding:3px 7px;top:8px;left:8px}
+  .zoom-hint{font-size:9.5px;padding:3px 6px}
+  .product-info{padding:11px 11px 0}
+  .product-actions{padding:0 11px 11px}
+  .product-brand{font-size:10.5px;padding:2px 7px}
+  .product-cat{display:none}
+  .product h3{font-size:14.5px}
+  .description{font-size:11.5px}
+  .price{font-size:14.5px}
+  .stock-tag{display:none}
+  .product select,.add-btn{font-size:12px;padding:9px}
+  .brand-btn{font-size:12.5px;padding:12px 10px}
+  .modal-order-row{flex-direction:column}
+  .modal-card img{height:185px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<header>
+<div class="container header-inner">
+  <a href="#home" onclick="showProducts('Semua',false);closeMobileMenu()" class="logo">RAF<span>SHOP7</span><span class="logo-badge">SNEAKER STORE</span></a>
+  <div class="header-right">
+    <nav class="nav-menu" id="mainNav" aria-label="Navigasi Utama">
+      <a href="#home" class="active" onclick="setActiveNav(this)">Beranda</a>
+      <a href="#katalog" onclick="setActiveNav(this)">Katalog</a>
+      <a href="#panduan" onclick="setActiveNav(this)">Panduan &amp; Ukuran</a>
+      <a href="#ulasan" onclick="setActiveNav(this)">Ulasan</a>
+      <a href="#kontak" onclick="setActiveNav(this)">Kontak</a>
+    </nav>
+    <button type="button" class="header-cart-btn" onclick="openCart()" aria-label="Buka Keranjang Belanja">
+      🛒 <span>Keranjang</span> <span class="header-cart-pill" id="headerCartCount">0</span>
+    </button>
+    <button type="button" class="user-icon-btn" id="userIconBtn" onclick="openAuthModal('login', false)" aria-label="Akun &amp; Login" title="Daftar / Masuk">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span class="user-badge-dot" aria-hidden="true"></span>
+      <span class="user-handle-label" id="userHandleLabel"></span>
+    </button>
+    <button type="button" class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Buka Menu Navigasi" aria-expanded="false">☰</button>
+  </div>
+</div>
+</header>
+
+<main>
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+<div class="container">
+  <div class="hero-box">
+    <div class="eyebrow">WELCOME TO RAFSHOP7 · SNEAKER STORE</div>
+    <h1>RAF<span>SHOP7</span></h1>
+    <p>Temukan koleksi sneakers terbaik dari Nike, Adidas, Converse, New Balance, dan Puma. Klik gambar sepatu untuk melihat detail spesifikasi &amp; deskripsi lengkap sebelum melakukan pemesanan.</p>
+    <div class="hero-actions">
+      <a href="#katalog" class="primary-btn">Jelajahi Katalog →</a>
+      <a href="#panduan" class="secondary-btn">Panduan Ukuran &amp; Cara Pesan</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><strong>10+ Model</strong><span>Pilihan Sneakers Populer</span></div>
+      <div class="stat-item"><strong>5 Brand</strong><span>Nike, Adidas, NB, Puma, Converse</span></div>
+      <div class="stat-item"><strong>Size 39–44</strong><span>Lengkap &amp; Siap Kirim</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- KEUNGGULAN LAYANAN -->
+<section class="features-strip">
+<div class="container">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">✓</div>
+      <div>
+        <h3>100% Original &amp; Curated</h3>
+        <p>Setiap sepatu melewati pengecekan kualitas fisik dan kesesuaian model sebelum dikirim.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <div>
+        <h3>Pengiriman Cepat</h3>
+        <p>Pengemasan rapi dengan double-box agar kotak sepatu tetap aman hingga alamat tujuan.</p>
+      </div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📏</div>
+      <div>
+        <h3>Konsultasi Ukuran</h3>
+        <p>Tersedia panduan ukuran EU ke CM serta konsultasi langsung melalui WhatsApp admin.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PILIH BRAND -->
+<section class="section">
+<div class="container">
+  <div class="section-heading">
+    <small>OUR COLLECTION</small>
+    <h2>Jelajahi Berdasarkan Brand</h2>
+    <p class="section-sub">Pilih salah satu brand di bawah ini untuk langsung menampilkan koleksi sepatunya di katalog.</p>
+  </div>
+  <div class="brand-list">
+    <button class="brand-btn active" data-brand="Semua" onclick="showProducts('Semua',true)"><span>Semua Brand</span><span>10 Produk</span></button>
+    <button class="brand-btn" data-brand="Nike" onclick="showProducts('Nike',true)"><span>Nike</span><span>02 Produk</span></button>
+    <button class="brand-btn" data-brand="Adidas" onclick="showProducts('Adidas',true)"><span>Adidas</span><span>02 Produk</span></button>
+    <button class="brand-btn" data-brand="Converse" onclick="showProducts('Converse',true)"><span>Converse</span><span>02 Produk</span></button>
+    <button class="brand-btn" data-brand="New Balance" onclick="showProducts('New Balance',true)"><span>New Balance</span><span>02 Produk</span></button>
+    <button class="brand-btn" data-brand="Puma" onclick="showProducts('Puma',true)"><span>Puma</span><span>02 Produk</span></button>
+  </div>
+</div>
+</section>
+
+<!-- KATALOG PRODUK -->
+<section class="section" id="katalog">
+<div class="container">
+  <div class="catalog-head">
+    <div class="section-heading" style="margin-bottom:0">
+      <small id="catalogEyebrow">FIND YOUR STYLE</small>
+      <h2 id="catalogMainTitle">Koleksi Sneakers RAFShop7</h2>
+      <p class="section-sub">Klik foto atau kartu produk untuk melihat detail spesifikasi &amp; deskripsi lengkap.</p>
+    </div>
+    <div class="catalog-meta">
+      <button type="button" class="reset-filter-btn" id="resetFilterBtn" onclick="resetCatalogFilters()">✕ Reset Filter</button>
+      <span class="catalog-badge" id="activeBrandLabel">Brand: Semua</span>
+      <span class="catalog-badge" id="productCount">10 Produk</span>
+    </div>
+  </div>
+
+  <!-- KOLOM PENCARIAN PRODUK -->
+  <div class="search-bar-wrap">
+    <div class="search-input-box">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="search"
+        id="productSearchInput"
+        class="search-input"
+        placeholder="Cari model sepatu atau brand (contoh: Samba, Air Max, New Balance)..."
+        aria-label="Cari produk sneakers"
+        oninput="handleSearchInput(this.value)"
+      >
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearProductSearch()" aria-label="Hapus pencarian">✕</button>
+    </div>
+  </div>
+
+  <div class="products" id="productList"></div>
+</div>
+</section>
+
+<!-- PANDUAN PEMESANAN & SIZE CHART -->
+<section class="guide-section" id="panduan">
+<div class="container">
+  <div class="section-heading">
+    <small>SHOPPING GUIDE</small>
+    <h2>Cara Pemesanan &amp; Panduan Ukuran</h2>
+    <p class="section-sub">Informasi lengkap agar Anda mendapatkan ukuran yang pas dan transaksi yang mudah.</p>
+  </div>
+  <div class="guide-grid">
+    <div class="guide-card">
+      <h3>🛒 4 Langkah Mudah Berbelanja</h3>
+      <div class="steps-list">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Pilih Brand &amp; Model Sepatu</strong>
+            <p>Filter berdasarkan brand favorit Anda dan klik kartu produk untuk melihat detail gambar serta bahan.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Tentukan Ukuran &amp; Masukkan Keranjang</strong>
+            <p>Pilih ukuran EU (39–44) sesuai panjang kaki Anda, lalu tekan tombol <em>+ Tambah Keranjang</em>.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Daftar Akun / Login Google</strong>
+            <p>Sebelum memesan, wajib daftar akun atau pilih akun Google terlebih dahulu.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <span class="step-num">4</span>
+          <div>
+            <strong>Konfirmasi Pesanan via WhatsApp / IG</strong>
+            <p>Setelah punya akun &amp; login, lengkapi data pembeli lalu tekan tombol checkout.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <h3>📏 Tabel Ukuran Sepatu (Size Chart)</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px">Ukur panjang telapak kaki dari ujung tumit hingga ujung jari terpanjang (dalam cm):</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Ukuran EU</th>
+            <th>Ukuran US</th>
+            <th>Panjang Kaki (CM)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>39</strong></td><td>6.5</td><td>24.5 cm</td></tr>
+          <tr><td><strong>40</strong></td><td>7</td><td>25.0 cm</td></tr>
+          <tr><td><strong>41</strong></td><td>8</td><td>26.0 cm</td></tr>
+          <tr><td><strong>42</strong></td><td>8.5</td><td>26.5 cm</td></tr>
+          <tr><td><strong>43</strong></td><td>9.5</td><td>27.5 cm</td></tr>
+          <tr><td><strong>44</strong></td><td>10</td><td>28.0 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ULASAN PELANGGAN -->
+<section class="reviews-section" id="ulasan">
+<div class="container">
+  <div class="section-heading">
+    <small>CUSTOMER REVIEWS</small>
+    <h2>Ulasan Pelanggan RAFShop7</h2>
+    <p class="section-sub">Lihat pengalaman pembeli dan tambahkan ulasan Anda sendiri setelah mencoba sepatu.</p>
+  </div>
+  <div class="reviews-layout">
+    <form class="review-form-card" id="reviewForm" onsubmit="submitReview(event)">
+      <h3>✍️ Tulis Ulasan Kamu</h3>
+      <div class="review-group">
+        <label for="reviewerName">Nama Kamu</label>
+        <input id="reviewerName" placeholder="Contoh: Anwar" required>
+      </div>
+      <div class="review-group">
+        <label for="reviewerShoe">Sepatu yang Dibeli / Diulas</label>
+        <select id="reviewerShoe">
+          <option value="Nike Air Max Plus 7">Nike Air Max Plus 7 (Nike)</option>
+          <option value="Nike Air Max 90">Nike Air Max 90 (Nike)</option>
+          <option value="Adidas Ultraboost Light">Adidas Ultraboost Light (Adidas)</option>
+          <option value="Adidas Samba OG">Adidas Samba OG (Adidas)</option>
+          <option value="Converse Chuck Taylor All Star">Converse Chuck Taylor All Star (Converse)</option>
+          <option value="Converse Run Star Hike">Converse Run Star Hike (Converse)</option>
+          <option value="New Balance 574">New Balance 574 (New Balance)</option>
+          <option value="New Balance 327">New Balance 327 (New Balance)</option>
+          <option value="Puma BMW Motorsport RS-X">Puma BMW Motorsport RS-X (Puma)</option>
+          <option value="Puma Suede Classic">Puma Suede Classic (Puma)</option>
+        </select>
+      </div>
+      <div class="review-group">
+        <label for="reviewerRating">Rating</label>
+        <select id="reviewerRating">
+          <option value="5">★★★★★ (5/5 - Sangat Puas)</option>
+          <option value="4">★★★★☆ (4/5 - Bagus)</option>
+          <option value="3">★★★☆☆ (3/5 - Cukup)</option>
+          <option value="2">★★☆☆☆ (2/5 - Kurang)</option>
+          <option value="1">★☆☆☆☆ (1/5 - Kecewa)</option>
+        </select>
+      </div>
+      <div class="review-group">
+        <label for="reviewerComment">Komentar / Ulasan</label>
+        <textarea id="reviewerComment" placeholder="Ceritakan kenyamanan ukuran, kualitas bahan, atau pengiriman..." required></textarea>
+      </div>
+      <button type="submit" class="review-submit-btn">+ Kirim Ulasan</button>
+    </form>
+
+    <div class="review-list-card">
+      <h3>💬 Ulasan Terbaru (<span id="reviewCount">0</span>)</h3>
+      <div class="reviews-feed" id="reviewsList"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- KONTAK & INFORMASI TOKO -->
+<section class="contact" id="kontak">
+<div class="container">
+  <div class="contact-box">
+    <div>
+      <div class="section-heading" style="margin-bottom:8px">
+        <small>GET IN TOUCH</small>
+        <h2>Hubungi RAFShop7</h2>
+      </div>
+      <p>Butuh bantuan memilih ukuran, menanyakan ketersediaan stok, atau melacak pesanan? Hubungi kami lewat WhatsApp atau Instagram.</p>
+      <div class="contact-links">
+        <a href="https://wa.me/6288975157459" target="_blank" rel="noopener" class="contact-social-link" aria-label="WhatsApp RAFShop7">
+          <svg class="social-svg" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.86 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/r4f409?mdxt=c3czdXd4ZHg2MjRy" target="_blank" rel="noopener" class="contact-social-link" aria-label="Instagram @r4f409">
+          <svg class="social-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f58529"/>
+                <stop offset="50%" stop-color="#dd2a7b"/>
+                <stop offset="100%" stop-color="#8134af"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igGrad)"/>
+            <circle cx="12" cy="12" r="4.3" fill="none" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="17.4" cy="6.6" r="1.3" fill="#ffffff"/>
+          </svg>
+          <span>Instagram @r4f409</span>
+        </a>
+      </div>
+    </div>
+    <div class="store-info-box">
+      <p><strong>🕒 Jam Operasional:</strong> Setiap Hari, 09.00 – 21.00 WIB</p>
+      <p><strong>📦 Pengiriman:</strong> JNE, J&amp;T Express, SiCepat &amp; Gosend/GrabExpress</p>
+      <p><strong>💳 Pembayaran:</strong> QRIS, GoPay, DANA, OVO, ShopeePay, Transfer BCA, BRI, BNI, Mandiri</p>
+      <p><strong>🔄 Garansi Tukar Size:</strong> Berlaku maksimal 2x24 jam setelah barang diterima (syarat &amp; ketentuan berlaku)</p>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>© 2026 RAFShop7 · Sneaker Store Original &amp; Terpercaya</footer>
+
+<!-- MODAL DAFTAR AKUN, MASUK & PILIH AKUN GOOGLE -->
+<div class="auth-modal" id="authModal" onclick="if(event.target===this)closeAuthModal()">
+<div class="auth-card">
+  <div class="auth-modal-top">
+    <span style="font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--orange);text-transform:uppercase">RAFSHOP7 ACCOUNT</span>
+    <button type="button" class="close-btn" onclick="closeAuthModal()" aria-label="Tutup">✕</button>
+  </div>
+
+  <div class="auth-required-banner" id="authRequiredBanner">
+    🔒 Untuk memesan sepatu, kamu wajib daftar akun atau login dengan akun Google dulu.
+  </div>
+
+  <div id="authLoggedInView" class="logged-in-box" style="display:none">
+    <div style="width:52px;height:52px;margin:0 auto;border-radius:50%;background:rgba(255,104,31,0.16);border:1px solid rgba(255,104,31,0.45);display:flex;align-items:center;justify-content:center;color:var(--orange)">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+    </div>
+    <h4 id="loggedUserName" style="font-size:18px;margin-top:10px">Member RAFShop7</h4>
+    <p id="loggedUserEmail">email@contoh.com</p>
+    <p id="loggedUserProvider" style="font-size:12px;color:var(--orange);margin-top:-10px;margin-bottom:16px;font-weight:700"></p>
+    <button type="button" class="logout-btn" onclick="logoutAccount()">Keluar</button>
+  </div>
+
+  <!-- TAMPILAN PILIH AKUN GOOGLE -->
+  <div class="google-picker-box" id="googlePickerBox">
+    <div class="google-picker-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.56-.21-2.32H12v4.39h6.46c-.28 1.49-1.12 2.75-2.38 3.59v2.98h3.85c2.25-2.07 3.56-5.12 3.56-8.64z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.28 21.37 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.06 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/>
+        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.94 1.19 15.23 0 12 0 7.31 0 3.28 2.63 1.27 6.63l3.98 3.08c.95-2.85 3.61-4.97 6.75-4.97z"/>
+      </svg>
+      <span>Pilih Akun Google untuk Login</span>
+    </div>
+    <p class="google-picker-sub">Pilih akun Google mana yang ingin kamu gunakan untuk masuk ke RAFShop7:</p>
+
+    <div class="google-account-list">
+      <button type="button" class="google-account-item" onclick="selectGoogleAccount('Raka Pratama', 'raka.pratama@gmail.com')">
+        <span class="google-avatar">R</span>
+        <span>
+          <span class="google-acc-name">Raka Pratama</span>
+          <span class="google-acc-email">raka.pratama@gmail.com</span>
+        </span>
+      </button>
+      <button type="button" class="google-account-item" onclick="selectGoogleAccount('Anwar Saputra', 'anwar.saputra@gmail.com')">
+        <span class="google-avatar" style="background:#0f766e">A</span>
+        <span>
+          <span class="google-acc-name">Anwar Saputra</span>
+          <span class="google-acc-email">anwar.saputra@gmail.com</span>
+        </span>
+      </button>
+    </div>
+
+    <div class="google-custom-form">
+      <label for="customGoogleEmail">Atau pakai alamat Gmail lain:</label>
+      <div class="google-custom-row">
+        <input type="email" id="customGoogleEmail" placeholder="namaakun@gmail.com">
+        <button type="button" onclick="submitCustomGoogleAccount()">Pakai Akun</button>
+      </div>
+    </div>
+
+    <button type="button" class="google-back-btn" onclick="hideGooglePicker()">← Kembali ke Daftar / Masuk</button>
+  </div>
+
+  <!-- FORM DAFTAR & MASUK -->
+  <div id="authFormWrap">
+    <div class="login-heading-wrap">
+      <h3 id="authHeadingTitle">DAFTAR AKUN</h3>
+      <p id="authHeadingSub">Buat akun baru atau login menggunakan akun Google / email terdaftar</p>
+    </div>
+
+    <div class="auth-error-msg" id="authErrorMsg"></div>
+
+    <div class="auth-mode-tabs">
+      <button type="button" class="auth-mode-tab active" id="tabRegisterMode" onclick="setAuthMode('register')">Daftar Akun</button>
+      <button type="button" class="auth-mode-tab" id="tabLoginMode" onclick="setAuthMode('login')">Masuk</button>
+    </div>
+
+    <button type="button" class="google-auth-btn" onclick="showGooglePicker()">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M23.49 12.27c0-.78-.07-1.56-.21-2.32H12v4.39h6.46c-.28 1.49-1.12 2.75-2.38 3.59v2.98h3.85c2.25-2.07 3.56-5.12 3.56-8.64z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.85-2.98c-1.07.72-2.44 1.15-4.09 1.15-3.14 0-5.8-2.12-6.75-4.97H1.27v3.08C3.28 21.37 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.25 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.63H1.27C.46 8.24 0 10.06 0 12s.46 3.76 1.27 5.37l3.98-3.08z"/>
+        <path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.94 1.19 15.23 0 12 0 7.31 0 3.28 2.63 1.27 6.63l3.98 3.08c.95-2.85 3.61-4.97 6.75-4.97z"/>
+      </svg>
+      <span id="googleBtnText">Lanjutkan dengan Google</span>
+    </button>
+
+    <div class="auth-divider">ATAU DENGAN EMAIL</div>
+
+    <!-- FORM DAFTAR AKUN -->
+    <form id="registerForm" onsubmit="handleRegisterSubmit(event)">
+      <div class="auth-field">
+        <label for="regName">Nama Lengkap <span class="req">*</span></label>
+        <input type="text" id="regName" placeholder="Masukkan nama lengkap Anda" required>
+      </div>
+      <div class="auth-field">
+        <label for="regEmail">Alamat Email <span class="req">*</span></label>
+        <input type="email" id="regEmail" placeholder="Masukkan alamat email Anda" required>
+      </div>
+      <div class="auth-field">
+        <label for="regPassword">Kata Sandi <span class="req">*</span></label>
+        <div class="password-input-wrap">
+          <input type="password" id="regPassword" minlength="6" placeholder="Minimal 6 karakter" required>
+          <button type="button" class="toggle-pass-btn" onclick="togglePasswordField('regPassword', 'regEyeSvg')" aria-label="Tampilkan atau sembunyikan kata sandi">
+            <svg id="regEyeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="login-submit-btn">DAFTAR AKUN</button>
+      <div class="register-prompt">
+        Sudah memiliki akun? <button type="button" onclick="setAuthMode('login')">Masuk</button>
+      </div>
+    </form>
+
+    <!-- FORM MASUK (HANYA AKUN TERDAFTAR) -->
+    <form id="loginForm" style="display:none" onsubmit="handleLoginSubmit(event)">
+      <div class="auth-field">
+        <label for="loginEmail">Alamat Email <span class="req">*</span></label>
+        <input type="email" id="loginEmail" placeholder="Masukkan alamat email terdaftar" required>
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword">Kata Sandi <span class="req">*</span></label>
+        <div class="password-input-wrap">
+          <input type="password" id="loginPassword" placeholder="Masukkan kata sandi Anda" required>
+          <button type="button" class="toggle-pass-btn" onclick="togglePasswordField('loginPassword', 'loginEyeSvg')" aria-label="Tampilkan atau sembunyikan kata sandi">
+            <svg id="loginEyeSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="forgot-pass-row">
+        <button type="button" class="forgot-pass-link" onclick="handleForgotPassword()">Lupa kata sandi?</button>
+      </div>
+      <button type="submit" class="login-submit-btn">MASUK</button>
+      <div class="register-prompt">
+        Belum memiliki akun? <button type="button" onclick="setAuthMode('register')">Daftar Sekarang</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>
+
+<!-- TOMBOL KERANJANG KANAN BAWAH (HANYA AKTIF DI KATALOG) -->
+<button class="cart-float" id="catalogCartFloat" onclick="openCart()">🛒 Keranjang (<span id="cartCount">0</span>)</button>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- MODAL POP-UP DETAIL SEPATU -->
+<div class="image-modal" id="imageModal" onclick="if(event.target===this)closeImageModal()">
+<div class="modal-card">
+  <div class="modal-top-bar">
+    <span class="modal-top-label">Detail Produk Sneakers</span>
+    <button type="button" class="close-modal" onclick="closeImageModal()" aria-label="Tutup detail sepatu" title="Tutup">✕</button>
+  </div>
+  <div class="modal-img-box">
+    <img id="modalImage" src="" alt="Preview Sepatu">
+  </div>
+  <div class="modal-body">
+    <div class="modal-brand" id="modalBrand"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-price" id="modalPrice"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-specs" id="modalSpecs"></div>
+    <div class="modal-order-row">
+      <select id="modalSizeSelect">
+        <option value="">Pilih Ukuran (39–44)</option>
+        <option value="39">Ukuran 39 (24.5 cm)</option>
+        <option value="40">Ukuran 40 (25.0 cm)</option>
+        <option value="41">Ukuran 41 (26.0 cm)</option>
+        <option value="42">Ukuran 42 (26.5 cm)</option>
+        <option value="43">Ukuran 43 (27.5 cm)</option>
+        <option value="44">Ukuran 44 (28.0 cm)</option>
+      </select>
+      <button class="add-btn" id="modalAddBtn">+ Tambah ke Keranjang</button>
+    </div>
+    <button type="button" class="modal-bottom-close" onclick="closeImageModal()">✕ Tutup Detail Sepatu</button>
+  </div>
+</div>
+</div>
+
+<!-- PANEL KERANJANG BELANJA -->
+<aside class="cart-panel" id="cartPanel">
+<div class="cart-header">
+  <h2>Keranjang Belanja</h2>
+  <button class="close-btn" onclick="closeCart()">✕ Tutup</button>
+</div>
+<div class="cart-items" id="cartItems"></div>
+<div class="cart-total"><span>Total Pembayaran</span><strong id="cartTotal">Rp0</strong></div>
+
+<div class="form-section">
+  <h3>01. Data Pembeli</h3>
+  <div class="form-group">
+    <label for="buyerName">Nama Lengkap</label>
+    <input id="buyerName" placeholder="Masukkan nama lengkap">
+  </div>
+  <div class="form-group">
+    <label for="buyerPhone">Nomor WhatsApp</label>
+    <input id="buyerPhone" type="tel" placeholder="Contoh: 08123456789">
+  </div>
+  <div class="form-group">
+    <label for="buyerAddress">Alamat Lengkap</label>
+    <textarea id="buyerAddress" placeholder="Jalan, nomor rumah, kelurahan, kecamatan, kota, kode pos"></textarea>
+  </div>
+</div>
+
+<div class="form-section">
+  <h3>02. Metode Pembayaran</h3>
+  <div class="payment-list">
+    <label class="payment-option"><input type="radio" name="payment" value="GoPay"> GoPay</label>
+    <label class="payment-option"><input type="radio" name="payment" value="DANA"> DANA</label>
+    <label class="payment-option"><input type="radio" name="payment" value="QRIS"> QRIS</label>
+    <label class="payment-option"><input type="radio" name="payment" value="OVO"> OVO</label>
+    <label class="payment-option"><input type="radio" name="payment" value="ShopeePay"> ShopeePay</label>
+    <label class="payment-option"><input type="radio" name="payment" value="E-Wallet lainnya"> E-Wallet lainnya</label>
+    <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank BCA"> Transfer Bank BCA</label>
+    <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank BRI"> Transfer Bank BRI</label>
+    <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank BNI"> Transfer Bank BNI</label>
+    <label class="payment-option"><input type="radio" name="payment" value="Transfer Bank Mandiri"> Transfer Bank Mandiri</label>
+  </div>
+</div>
+<button class="checkout-btn" onclick="checkout()">BUAT PESANAN VIA WHATSAPP</button>
+<button type="button" class="ig-checkout-btn" onclick="checkoutInstagram()">📸 CHECKOUT VIA INSTAGRAM (@r4f409)</button>
+<p class="note">Wajib daftar akun atau login Google terdaftar terlebih dahulu sebelum membuat pesanan.</p>
+</aside>
+
+<script>
+function createSneakerIllustration(brand, model, primaryColor, accentColor, soleColor, styleType) {
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8f9fb"/>
+        <stop offset="100%" stop-color="#e8ebf0"/>
+      </linearGradient>
+      <linearGradient id="shoeBody" x1="0%" y1="0%" x2="100%" y2="80%">
+        <stop offset="0%" stop-color="${primaryColor}"/>
+        <stop offset="100%" stop-color="${accentColor}"/>
+      </linearGradient>
+      <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+        <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#000000" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+    <rect width="640" height="420" fill="url(#bgGrad)"/>
+    <circle cx="510" cy="100" r="130" fill="${accentColor}" opacity="0.08"/>
+    <circle cx="130" cy="340" r="110" fill="${primaryColor}" opacity="0.07"/>
+    <text x="32" y="48" font-family="Arial, sans-serif" font-size="20" font-weight="900" fill="#18181b" letter-spacing="2">${brand.toUpperCase()}</text>
+    <text x="32" y="72" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#52525b">${model}</text>
+
+    <g filter="url(#dropShadow)" transform="translate(55, 55)">
+      ${styleType === 'chunky'
+        ? `<path d="M55,235 Q180,225 320,235 Q430,242 495,222 L505,252 Q420,275 315,265 Q175,255 48,265 Z" fill="${soleColor}" stroke="#27272a" stroke-width="3"/>
+           <path d="M62,258 L82,272 L105,258 L130,272 L155,258 L180,272 L205,258 L230,272 L255,258 L280,272 L305,258 L330,272 L355,258 L380,272 L405,258 L430,272 L455,258 L480,272 L498,252" fill="none" stroke="#18181b" stroke-width="4" stroke-linejoin="round"/>`
+        : `<path d="M52,235 Q265,245 495,224 L500,252 Q265,268 48,255 Z" fill="${soleColor}" stroke="#27272a" stroke-width="3"/>`
+      }
+      ${styleType === 'air'
+        ? `<rect x="115" y="238" width="85" height="14" rx="7" fill="#ff681f" opacity="0.85"/>
+           <rect x="330" y="238" width="95" height="13" rx="6" fill="#ff681f" opacity="0.85"/>`
+        : ''
+      }
+      ${styleType === 'hightop'
+        ? `<path d="M60,235 L78,92 Q125,105 168,90 L225,155 Q310,168 415,175 Q485,182 495,224 Q265,242 60,235 Z" fill="url(#shoeBody)" stroke="#18181b" stroke-width="3"/>
+           <circle cx="132" cy="148" r="22" fill="#ffffff" stroke="#18181b" stroke-width="2.5"/>
+           <polygon points="132,134 136,144 146,144 138,150 141,160 132,154 123,160 126,150 118,144 128,144" fill="#e11d48"/>`
+        : `<path d="M60,235 L85,135 Q135,155 182,125 L245,162 Q330,172 425,180 Q488,186 495,224 Q265,242 60,235 Z" fill="url(#shoeBody)" stroke="#18181b" stroke-width="3"/>`
+      }
+      <path d="M405,179 Q485,185 495,224 L420,229 Q405,202 405,179 Z" fill="#ffffff" opacity="0.9" stroke="#18181b" stroke-width="2.5"/>
+      <path d="M165,195 Q255,212 365,178 Q275,228 158,210 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+      <line x1="215" y1="145" x2="242" y2="136" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="248" y1="158" x2="275" y2="149" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="282" y1="168" x2="309" y2="159" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <line x1="316" y1="175" x2="343" y2="166" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M85,135 Q135,155 182,125" fill="none" stroke="#ff681f" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <text x="608" y="395" text-anchor="end" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#71717a">RAFSHOP7 VERIFIED MODEL</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const products = [
+  {
+    id: 1,
+    brand: "Nike",
+    category: "Lifestyle / Air Max",
+    name: "Nike Air Max Plus 7",
+    description: "Desain sporty modern dengan bantalan Tuned Air yang empuk.",
+    fullDescription: "Nike Air Max Plus 7 memiliki desain sporty dan modern dengan teknologi Tuned Air yang empuk, nyaman digunakan seharian, serta cocok untuk gaya casual maupun streetwear.",
+    material: "Breathable Mesh & Synthetic TPU Cage",
+    sole: "Tuned Air Cushioning + Rubber Outsole",
+    colorway: "Black / Metallic Silver / Sunset Orange",
+    price: 1250000,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkuQlvtTEwjZlZlqevNXscE5P8j93Ch73IAV9edOzlFw&s=10",
+    fallbackSvg: createSneakerIllustration("Nike", "Air Max Plus 7", "#1f2937", "#ff681f", "#f4f4f5", "air")
+  },
+  {
+    id: 6,
+    brand: "Nike",
+    category: "Classic Running",
+    name: "Nike Air Max 90",
+    description: "Sneakers klasik 90-an dengan unit Visible Max Air nyaman.",
+    fullDescription: "Sneakers ikonik era 90-an dengan desain sporty, panel kulit berlapis, dan unit bantalan Visible Max Air di bagian tumit yang sangat nyaman.",
+    material: "Genuine Leather, Suede & Mesh Upper",
+    sole: "Foam Midsole dengan Visible Max Air",
+    colorway: "White / Infrared / Neutral Grey",
+    price: 1799000,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMS2mluvmkacYEyh-dXUimQngvUBEbHJjrp_fMup-tCg&s=10",
+    fallbackSvg: createSneakerIllustration("Nike", "Air Max 90", "#e5e7eb", "#ef4444", "#ffffff", "air")
+  },
+  {
+    id: 2,
+    brand: "Adidas",
+    category: "Performance Running",
+    name: "Adidas Ultraboost Light",
+    description: "Sepatu lari ringan dengan bantalan Light Boost responsif.",
+    fullDescription: "Sepatu running ringan generasi terbaru dengan teknologi bantalan Light Boost yang memberikan pengembalian energi maksimal di setiap langkah.",
+    material: "PRIMEKNIT+ Forged Textile Upper",
+    sole: "Light BOOST Midsole & Continental™ Rubber",
+    colorway: "Cloud White / Core Black",
+    price: 1450000,
+    img: "https://assets.adidas.com/images/w_500%2Cf_auto%2Cq_auto/7d33ea9249714baa88308c50980d56d6_9366/Ultraboost_Light_Shoes_White_ID3281_HM1.jpg",
+    fallbackSvg: createSneakerIllustration("Adidas", "Ultraboost Light", "#f3f4f6", "#3b82f6", "#ffffff", "low")
+  },
+  {
+    id: 7,
+    brand: "Adidas",
+    category: "Originals / Retro Terrace",
+    name: "Adidas Samba OG",
+    description: "Siluet retro ramping dengan aksen suede dan sol gum.",
+    fullDescription: "Sneakers klasik dengan desain ramping, ujung T-toe berbahan suede lembut, dan sol gum cokelat bergaya retro yang mudah dipadukan dengan berbagai outfit.",
+    material: "Full-Grain Leather & Suede T-Toe",
+    sole: "Classic Gum Rubber Cupsole",
+    colorway: "Cloud White / Core Black / Clear Granite",
+    price: 1700000,
+    img: "https://assets.adidas.com/images/w_600,f_auto,q_auto/3bbecbdf584e40398446a8bf0117cf62_9366/Samba_OG_Shoes_White_B75806_01_standard.jpg",
+    fallbackSvg: createSneakerIllustration("Adidas", "Samba OG", "#f8fafc", "#18181b", "#b45309", "low")
+  },
+  {
+    id: 3,
+    brand: "Converse",
+    category: "Classic Canvas",
+    name: "Converse Chuck Taylor All Star",
+    description: "Kanvas klasik ringan dengan sol karet vulkanisir ikonik.",
+    fullDescription: "Sneakers klasik berbahan kanvas premium yang ringan dan fleksibel dengan patch bintang ikonik serta sol karet vulkanisir khas Converse.",
+    material: "12oz Heavyweight Cotton Canvas",
+    sole: "Vulcanized Rubber Outsole & OrthoLite Insole",
+    colorway: "Black / White Monochrome",
+    price: 850000,
+    img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/106/MTA-184957441/converse_converse_chuck_taylor_all_star_lift_-_sepatu_sneaker_wanita_-_optical_white_-cona19058c--_full02_suyf4ht8.webp",
+    fallbackSvg: createSneakerIllustration("Converse", "Chuck Taylor All Star", "#18181b", "#3f3f46", "#ffffff", "hightop")
+  },
+  {
+    id: 8,
+    brand: "Converse",
+    category: "Platform / Modern",
+    name: "Converse Run Star Hike",
+    description: "Sneakers kanvas dengan sol platform tebal bergerigi.",
+    fullDescription: "Sneakers kanvas bergaya modern dengan sol platform tebal bergerigi (saw-tooth) yang memberikan tampilan berani, unik, dan menambah tinggi.",
+    material: "Organic Cotton Canvas & Rubber Heel Star",
+    sole: "Chunky EVA Platform & Jagged Rubber Tread",
+    colorway: "Black / White / Gum",
+    price: 1200000,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqZJJFTfTC00MrU0dVl0VyP6749SbW2BSWHZtK3HFXE1wozaXSnb1soHg&s=10",
+    fallbackSvg: createSneakerIllustration("Converse", "Run Star Hike Platform", "#18181b", "#52525b", "#ffffff", "chunky")
+  },
+  {
+    id: 4,
+    brand: "New Balance",
+    category: "Heritage Lifestyle",
+    name: "New Balance 574",
+    description: "Kasual suede-mesh nyaman dengan bantalan ENCAP harian.",
+    fullDescription: "Sneakers kasual bergaya klasik dengan kombinasi bahan suede dan mesh yang breathable serta teknologi bantalan ENCAP untuk kenyamanan harian.",
+    material: "Pigskin Suede & Breathable Mesh",
+    sole: "ENCAP Midsole Cushioning + EVA Foam",
+    colorway: "Classic Grey / Navy",
+    price: 1100000,
+    img: "https://nb.scene7.com/is/image/NB/ml574evg_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+    fallbackSvg: createSneakerIllustration("New Balance", "New Balance 574", "#6b7280", "#1e3a8a", "#f4f4f5", "low")
+  },
+  {
+    id: 9,
+    brand: "New Balance",
+    category: "Retro Modern",
+    name: "New Balance 327",
+    description: "Gaya retro 70-an ramping dengan logo N besar dan ringan.",
+    fullDescription: "Sneakers bergaya retro tahun 70-an dengan siluet ramping, logo N berukuran besar, dan outsole trail bertabur stud yang ringan untuk aktivitas harian.",
+    material: "Suede & Nylon Upper dengan Oversized N Logo",
+    sole: "Flared EVA Midsole & Trail-Inspired Lug Outsole",
+    colorway: "Sea Salt / Castlerock Grey",
+    price: 1350000,
+    img: "https://nb.scene7.com/is/image/NB/ms327fe_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+    fallbackSvg: createSneakerIllustration("New Balance", "New Balance 327", "#d1d5db", "#0f766e", "#18181b", "low")
+  },
+  {
+    id: 5,
+    brand: "Puma",
+    category: "Motorsport Edition",
+    name: "Puma BMW Motorsport RS-X",
+    description: "Siluet bulky sporty edisi BMW M Motorsport empuk.",
+    fullDescription: "Sneakers sporty edisi kolaborasi resmi BMW M Motorsport dengan siluet bulky RS-X, bantalan empuk, dan aksen warna khas balap.",
+    material: "Synthetic Leather, Textile & Mesh Overlay",
+    sole: "Running System (RS) Cushioning Midsole",
+    colorway: "Puma White / BMW M Blue & Red",
+    price: 1050000,
+    img: "https://images.puma.com/image/upload/f_auto%2Cq_auto%2Cb_rgb%3Afafafa%2Cw_600%2Ch_600/global/308027/01/sv01/fnd/IDN/fmt/png/Sepatu-Sneaker-BMW-M-Motorsport-RS-X-Unisex",
+    fallbackSvg: createSneakerIllustration("Puma", "BMW Motorsport RS-X", "#f4f4f5", "#1d4ed8", "#ffffff", "chunky")
+  },
+  {
+    id: 10,
+    brand: "Puma",
+    category: "Classic Streetwear",
+    name: "Puma Suede Classic",
+    description: "Sneakers suede klasik simpel dan timeless untuk gaya harian.",
+    fullDescription: "Sneakers klasik legendaris berbahan full suede lembut dengan Formstrip ikonik Puma yang memberikan tampilan simpel, bersih, dan timeless.",
+    material: "Soft Full-Suede Upper & Leather Formstrip",
+    sole: "Textured Rubber Midsole & Outsole",
+    colorway: "Puma Black / Puma White",
+    price: 950000,
+    img: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/374915/01/sv01/fnd/IDN/fmt/png/Sepatu-Sneaker-Suede-Classic-XXI",
+    fallbackSvg: createSneakerIllustration("Puma", "Suede Classic XXI", "#18181b", "#404040", "#ffffff", "low")
+  }
+];
+
+let cart = [];
+let currentBrand = "Semua";
+let currentSearch = "";
+let toastTimer = null;
+
+const AUTH_USER_KEY = "rafshop7_auth_user_v2";
+const REGISTERED_USERS_KEY = "rafshop7_registered_users_v2";
+
+let currentUser = null;
+let registeredUsers = [];
+let pendingOrderAction = null;
+
+function loadAuthData() {
+  try {
+    currentUser = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || "null");
+  } catch (e) {
+    currentUser = null;
+  }
+  try {
+    const users = JSON.parse(localStorage.getItem(REGISTERED_USERS_KEY) || "[]");
+    registeredUsers = Array.isArray(users) ? users : [];
+  } catch (e) {
+    registeredUsers = [];
+  }
+  renderAuthHeader();
+}
+
+function saveRegisteredUsers() {
+  try {
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(registeredUsers));
+  } catch (e) {}
+}
+
+function renderAuthHeader() {
+  const btn = document.getElementById("userIconBtn");
+  const label = document.getElementById("userHandleLabel");
+  if (!btn || !label) return;
+
+  if (currentUser && currentUser.email) {
+    const displayName = currentUser.name || currentUser.email.split("@")[0];
+    label.textContent = displayName;
+    btn.classList.add("logged-in");
+    btn.title = "Akun: " + displayName;
+  } else {
+    label.textContent = "";
+    btn.classList.remove("logged-in");
+    btn.title = "Daftar Akun / Masuk";
+  }
+}
+
+function setAuthError(msg) {
+  const errEl = document.getElementById("authErrorMsg");
+  if (!errEl) return;
+  if (msg) {
+    errEl.textContent = msg;
+    errEl.classList.add("show");
+  } else {
+    errEl.textContent = "";
+    errEl.classList.remove("show");
+  }
+}
+
+function setAuthMode(mode) {
+  const isRegister = mode === "register";
+  setAuthError("");
+  document.getElementById("tabRegisterMode").classList.toggle("active", isRegister);
+  document.getElementById("tabLoginMode").classList.toggle("active", !isRegister);
+  document.getElementById("registerForm").style.display = isRegister ? "block" : "none";
+  document.getElementById("loginForm").style.display = isRegister ? "none" : "block";
+
+  if (isRegister) {
+    document.getElementById("authHeadingTitle").textContent = "DAFTAR AKUN";
+    document.getElementById("authHeadingSub").textContent = "Buat akun baru atau login menggunakan akun Google";
+    document.getElementById("googleBtnText").textContent = "Lanjutkan dengan Google";
+  } else {
+    document.getElementById("authHeadingTitle").textContent = "MASUK";
+    document.getElementById("authHeadingSub").textContent = "Masuk menggunakan akun Google atau email yang sudah terdaftar";
+    document.getElementById("googleBtnText").textContent = "Masuk dengan Google";
+  }
+}
+
+function showGooglePicker() {
+  setAuthError("");
+  document.getElementById("authFormWrap").style.display = "none";
+  document.getElementById("googlePickerBox").classList.add("show");
+}
+
+function hideGooglePicker() {
+  document.getElementById("googlePickerBox").classList.remove("show");
+  document.getElementById("authFormWrap").style.display = "block";
+}
+
+function togglePasswordField(inputId, svgId) {
+  const passInput = document.getElementById(inputId);
+  const eyeSvg = document.getElementById(svgId);
+  if (!passInput) return;
+
+  const isHidden = passInput.type === "password";
+  passInput.type = isHidden ? "text" : "password";
+
+  if (eyeSvg) {
+    eyeSvg.innerHTML = isHidden
+      ? `<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>`
+      : `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+  }
+}
+
+function handleForgotPassword() {
+  const emailVal = document.getElementById("loginEmail").value.trim().toLowerCase();
+  if (!emailVal) {
+    setAuthError("Masukkan alamat email terdaftar terlebih dahulu.");
+    return;
+  }
+  const exists = registeredUsers.some(u => u.email === emailVal);
+  if (!exists) {
+    setAuthError("Email belum terdaftar. Silakan daftar akun terlebih dahulu.");
+    return;
+  }
+  setAuthError("");
+  showToast("Link reset kata sandi dikirim ke " + emailVal);
+}
+
+function openAuthModal(defaultMode = "register", isOrderBlock = false, afterAuthCallback = null) {
+  pendingOrderAction = typeof afterAuthCallback === "function" ? afterAuthCallback : null;
+  closeMobileMenu();
+  setAuthError("");
+
+  const modal = document.getElementById("authModal");
+  const loggedBox = document.getElementById("authLoggedInView");
+  const formWrap = document.getElementById("authFormWrap");
+  const pickerBox = document.getElementById("googlePickerBox");
+  const banner = document.getElementById("authRequiredBanner");
+
+  banner.classList.toggle("show", Boolean(isOrderBlock && !currentUser));
+  pickerBox.classList.remove("show");
+
+  if (currentUser && currentUser.email) {
+    loggedBox.style.display = "block";
+    formWrap.style.display = "none";
+    document.getElementById("loggedUserName").textContent = currentUser.name || "Member RAFShop7";
+    document.getElementById("loggedUserEmail").textContent = currentUser.email;
+    document.getElementById("loggedUserProvider").textContent = "Metode: " + (currentUser.provider || "Email");
+  } else {
+    loggedBox.style.display = "none";
+    formWrap.style.display = "block";
+    setAuthMode(defaultMode);
+  }
+
+  modal.style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeAuthModal() {
+  pendingOrderAction = null;
+  document.getElementById("authModal").style.display = "none";
+  if (document.getElementById("cartPanel").style.display !== "block" && document.getElementById("imageModal").style.display !== "flex") {
+    document.body.style.overflow = "";
+  }
+}
+
+function completeAuthSession(userObj, toastMessage) {
+  currentUser = userObj;
+  try {
+    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(currentUser));
+  } catch (e) {}
+
+  const buyerNameInput = document.getElementById("buyerName");
+  if (buyerNameInput && !buyerNameInput.value.trim()) {
+    buyerNameInput.value = userObj.name;
+  }
+
+  const nextAction = pendingOrderAction;
+  renderAuthHeader();
+  closeAuthModal();
+  showToast(toastMessage);
+
+  if (nextAction) {
+    setTimeout(nextAction, 140);
+  }
+}
+
+function selectGoogleAccount(name, email) {
+  const cleanEmail = email.trim().toLowerCase();
+  const userObj = {
+    name: name.trim(),
+    email: cleanEmail,
+    provider: "Google"
+  };
+  if (!registeredUsers.some(u => u.email === cleanEmail)) {
+    registeredUsers.push({ ...userObj });
+    saveRegisteredUsers();
+  }
+  completeAuthSession(userObj, "✓ Login Google berhasil dengan akun " + cleanEmail);
+}
+
+function submitCustomGoogleAccount() {
+  const input = document.getElementById("customGoogleEmail");
+  const emailVal = (input ? input.value : "").trim().toLowerCase();
+  if (!emailVal || !emailVal.includes("@")) {
+    showToast("Masukkan alamat email Google yang valid.");
+    return;
+  }
+  const rawName = emailVal.split("@")[0].replace(/[._-]+/g, " ");
+  const formattedName = rawName.replace(/\b\w/g, ch => ch.toUpperCase()) || "Akun Google";
+  if (input) input.value = "";
+  selectGoogleAccount(formattedName, emailVal);
+}
+
+function handleRegisterSubmit(event) {
+  event.preventDefault();
+  setAuthError("");
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim().toLowerCase();
+  const password = document.getElementById("regPassword").value.trim();
+
+  if (!name || !email || password.length < 6) {
+    setAuthError("Lengkapi nama, email, dan kata sandi minimal 6 karakter.");
+    return;
+  }
+
+  const newUser = { name, email, password, provider: "Daftar Akun" };
+  const idx = registeredUsers.findIndex(u => u.email === email);
+  if (idx >= 0) registeredUsers[idx] = newUser;
+  else registeredUsers.push(newUser);
+  saveRegisteredUsers();
+
+  document.getElementById("registerForm").reset();
+  completeAuthSession({ name, email, provider: "Daftar Akun" }, "✓ Akun " + name + " berhasil didaftarkan & masuk!");
+}
+
+function handleLoginSubmit(event) {
+  event.preventDefault();
+  setAuthError("");
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const password = document.getElementById("loginPassword").value.trim();
+  if (!email || !password) return;
+
+  const found = registeredUsers.find(u => u.email === email);
+  if (!found) {
+    setAuthError("Akun belum terdaftar! Silakan pilih tab 'Daftar Akun' dulu atau login dengan Google.");
+    return;
+  }
+
+  if (found.password && found.password !== password) {
+    setAuthError("Kata sandi salah. Silakan periksa kembali kata sandi Anda.");
+    return;
+  }
+
+  document.getElementById("loginForm").reset();
+  completeAuthSession(
+    { name: found.name, email: found.email, provider: found.provider || "Email Terdaftar" },
+    "✓ Berhasil masuk sebagai " + found.name
+  );
+}
+
+function logoutAccount() {
+  currentUser = null;
+  pendingOrderAction = null;
+  try {
+    localStorage.removeItem(AUTH_USER_KEY);
+  } catch (e) {}
+  renderAuthHeader();
+  closeAuthModal();
+  showToast("Kamu sudah keluar dari akun.");
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toastBox");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+function rupiah(n) {
+  return "Rp" + n.toLocaleString("id-ID");
+}
+
+function renderFilteredProducts() {
+  const list = document.getElementById("productList");
+  const resetBtn = document.getElementById("resetFilterBtn");
+  const query = currentSearch.trim().toLowerCase();
+
+  const filtered = products.filter(p => {
+    const brandMatch = currentBrand === "Semua" || p.brand === currentBrand;
+    const searchMatch = !query ||
+      p.name.toLowerCase().includes(query) ||
+      p.brand.toLowerCase().includes(query) ||
+      p.category.toLowerCase().includes(query) ||
+      p.description.toLowerCase().includes(query);
+    return brandMatch && searchMatch;
+  });
+
+  document.querySelectorAll(".brand-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.brand === currentBrand);
+  });
+
+  if (currentBrand === "Semua") {
+    document.getElementById("catalogEyebrow").textContent = "FIND YOUR STYLE";
+    document.getElementById("catalogMainTitle").textContent = "Koleksi Sneakers RAFShop7";
+  } else {
+    document.getElementById("catalogEyebrow").textContent = currentBrand.toUpperCase() + " COLLECTION";
+    document.getElementById("catalogMainTitle").textContent = "Koleksi Sepatu " + currentBrand;
+  }
+
+  resetBtn.style.display = (currentBrand !== "Semua" || query !== "") ? "inline-block" : "none";
+  document.getElementById("activeBrandLabel").textContent = "Brand: " + currentBrand;
+  document.getElementById("productCount").textContent = filtered.length + " Produk";
+
+  if (!filtered.length) {
+    list.innerHTML = `
+      <div class="empty-search-box">
+        <strong>Sepatu tidak ditemukan</strong>
+        <span>Coba kata kunci lain atau reset filter brand &amp; pencarian.</span>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => {
+    const imgSrc = p.img || p.fallbackSvg;
+    return `
+    <article class="product">
+      <div class="product-clickable" onclick="openProductModal(${p.id})" title="Klik untuk melihat gambar besar &amp; detail ${p.brand} ${p.name}">
+        <div class="img-wrap">
+          <span class="brand-overlay-tag">${p.brand}</span>
+          <img src="${imgSrc}" onerror="this.onerror=null;this.src='${p.fallbackSvg}'" alt="${p.brand} - ${p.name}" loading="lazy">
+          <span class="zoom-hint">🔍 Klik Detail</span>
+        </div>
+        <div class="product-info">
+          <div class="product-brand-row">
+            <span class="product-brand">${p.brand}</span>
+            <span class="product-cat">${p.category}</span>
+          </div>
+          <h3>${p.name}</h3>
+          <p class="description">${p.description}</p>
+          <div class="price-row">
+            <div class="price">${rupiah(p.price)}</div>
+            <span class="stock-tag">✓ Ready Stock</span>
+          </div>
+        </div>
+      </div>
+      <div class="product-actions">
+        <select id="size${p.id}" aria-label="Pilih Ukuran ${p.name}">
+          <option value="">Pilih Ukuran Sepatu</option>
+          ${[39, 40, 41, 42, 43, 44].map(s => `<option value="${s}">Ukuran ${s}</option>`).join("")}
+        </select>
+        <button class="add-btn" onclick="addCart(${p.id})">+ Tambah Keranjang</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function showProducts(brand, scrollToCatalog = true) {
+  currentBrand = brand;
+  renderFilteredProducts();
+
+  if (scrollToCatalog) {
+    const catalogEl = document.getElementById("katalog");
+    if (catalogEl) {
+      catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+}
+
+function handleSearchInput(val) {
+  currentSearch = val;
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (clearBtn) {
+    clearBtn.style.display = val.trim().length > 0 ? "inline-block" : "none";
+  }
+  renderFilteredProducts();
+}
+
+function clearProductSearch() {
+  const input = document.getElementById("productSearchInput");
+  if (input) input.value = "";
+  handleSearchInput("");
+}
+
+function resetCatalogFilters() {
+  currentBrand = "Semua";
+  currentSearch = "";
+  const input = document.getElementById("productSearchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  if (input) input.value = "";
+  if (clearBtn) clearBtn.style.display = "none";
+  renderFilteredProducts();
+}
+
+function openProductModal(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+
+  const modalImg = document.getElementById("modalImage");
+  modalImg.onerror = function() {
+    this.onerror = null;
+    this.src = product.fallbackSvg;
+  };
+  modalImg.src = product.img || product.fallbackSvg;
+  modalImg.alt = product.brand + " " + product.name;
+
+  document.getElementById("modalBrand").textContent = "BRAND: " + product.brand.toUpperCase();
+  document.getElementById("modalTitle").textContent = product.name;
+  document.getElementById("modalPrice").textContent = rupiah(product.price);
+  document.getElementById("modalDesc").textContent = product.fullDescription || product.description;
+  document.getElementById("modalSpecs").innerHTML = `
+    <div><strong>Brand / Kategori:</strong> ${product.brand} · ${product.category}</div>
+    <div><strong>Material Upper:</strong> ${product.material}</div>
+    <div><strong>Sol &amp; Bantalan:</strong> ${product.sole}</div>
+    <div><strong>Pilihan Warna:</strong> ${product.colorway}</div>
+  `;
+
+  const modalSelect = document.getElementById("modalSizeSelect");
+  modalSelect.value = "";
+  const modalAddBtn = document.getElementById("modalAddBtn");
+  modalAddBtn.onclick = function() {
+    const selectedSize = modalSelect.value;
+    if (!selectedSize) {
+      showToast("Pilih ukuran sepatu terlebih dahulu.");
+      return;
+    }
+    addProductToCart(product, selectedSize);
+    closeImageModal();
+  };
+
+  document.getElementById("imageModal").style.display = "flex";
+  document.body.style.overflow = "hidden";
+}
+
+function closeImageModal() {
+  document.getElementById("imageModal").style.display = "none";
+  if (document.getElementById("cartPanel").style.display !== "block" && document.getElementById("authModal").style.display !== "flex") {
+    document.body.style.overflow = "";
+  }
+}
+
+function addProductToCart(product, size) {
+  const existing = cart.find(i => i.id === product.id && i.size === size);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, size, qty: 1 });
+  updateCart();
+  showToast("✓ " + product.brand + " " + product.name + " (Ukuran " + size + ") masuk keranjang!");
+}
+
+function addCart(id) {
+  const product = products.find(p => p.id === id);
+  const size = document.getElementById("size" + id).value;
+  if (!size) {
+    showToast("Pilih ukuran sepatu terlebih dahulu.");
+    return;
+  }
+  addProductToCart(product, size);
+}
+
+function updateCart() {
+  const items = document.getElementById("cartItems");
+  let total = 0, count = 0;
+  if (!cart.length) {
+    items.innerHTML = '<div class="empty-cart">Keranjang kamu masih kosong.<br><small>Pilih sepatu dan ukurannya di katalog.</small></div>';
+  } else {
+    items.innerHTML = cart.map((item, index) => {
+      total += item.price * item.qty;
+      count += item.qty;
+      return `<div class="cart-item">
+        <div style="font-size:11px;color:var(--orange);font-weight:800;text-transform:uppercase">${item.brand}</div>
+        <strong>${item.name}</strong>
+        <p>Ukuran: ${item.size} · Jumlah: ${item.qty}</p>
+        <p style="color:#fff;font-weight:700">${rupiah(item.price * item.qty)}</p>
+        <button class="remove-btn" onclick="removeItem(${index})">Hapus Item</button>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("cartCount").textContent = count;
+  const hdrCount = document.getElementById("headerCartCount");
+  if (hdrCount) hdrCount.textContent = count;
+  document.getElementById("cartTotal").textContent = rupiah(total);
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  updateCart();
+  showToast("Item dihapus dari keranjang.");
+}
+
+function openCart() {
+  document.getElementById("cartPanel").style.display = "block";
+  document.getElementById("overlay").style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function closeCart() {
+  document.getElementById("cartPanel").style.display = "none";
+  document.getElementById("overlay").style.display = "none";
+  if (document.getElementById("authModal").style.display !== "flex" && document.getElementById("imageModal").style.display !== "flex") {
+    document.body.style.overflow = "";
+  }
+}
+
+function ensureAccountBeforeOrder(continueFn) {
+  if (!currentUser || !currentUser.email) {
+    showToast("Harus daftar akun atau login dengan akun Google dulu sebelum memesan!");
+    openAuthModal("register", true, continueFn);
+    return false;
+  }
+  return true;
+}
+
+function checkout() {
+  if (!ensureAccountBeforeOrder(checkout)) return;
+  const message = buildOrderSummary();
+  if (!message) return;
+  window.open("https://wa.me/6288975157459?text=" + encodeURIComponent(message), "_blank");
+}
+
+function buildOrderSummary() {
+  if (!cart.length) {
+    showToast("Keranjang masih kosong!");
+    return null;
+  }
+  const name = document.getElementById("buyerName").value.trim();
+  const phone = document.getElementById("buyerPhone").value.trim();
+  const address = document.getElementById("buyerAddress").value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked');
+
+  if (!name || !phone || !address || !payment) {
+    showToast("Lengkapi semua data pembeli dan pilih metode pembayaran.");
+    return null;
+  }
+  if (!/^[0-9+\-\s]{8,18}$/.test(phone)) {
+    showToast("Nomor WhatsApp tidak valid.");
+    return null;
+  }
+
+  let total = 0;
+  let message = "*PESANAN RAFShop7*\n\n";
+  message += "*AKUN PEMBELI*\nAkun: " + currentUser.name + " (" + currentUser.email + ")\n";
+  message += "*DATA PEMBELI*\nNama: " + name + "\nNomor WA: " + phone + "\nAlamat: " + address + "\n\n";
+  message += "*DETAIL PESANAN*\n";
+  cart.forEach(item => {
+    const subtotal = item.price * item.qty;
+    total += subtotal;
+    message += "[" + item.brand + "] " + item.name + " | Ukuran " + item.size + " | " + item.qty + " pcs | " + rupiah(subtotal) + "\n";
+  });
+  message += "\n*TOTAL: " + rupiah(total) + "*\n";
+  message += "Metode pembayaran: " + payment.value + "\n\n";
+  message += "Mohon konfirmasi pesanan dan informasi pembayaran. Terima kasih!";
+  return message;
+}
+
+function checkoutInstagram() {
+  if (!ensureAccountBeforeOrder(checkoutInstagram)) return;
+  const message = buildOrderSummary();
+  if (!message) return;
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(message).catch(() => {});
+  }
+  showToast("✓ Format pesanan disalin! Membuka Instagram @r4f409...");
+  window.open("https://www.instagram.com/r4f409?mdxt=c3czdXd4ZHg2MjRy", "_blank", "noopener");
+}
+
+const defaultReviews = [
+  {
+    name: "Anwar",
+    shoe: "Nike Air Max Plus 7",
+    rating: 5,
+    date: "18 Nov 2026",
+    comment: "Bantalannya empuk banget dipakai jalan seharian, ukuran 42 pas di kaki, dan packing-nya rapi pakai double box."
+  },
+  {
+    name: "Rizky",
+    shoe: "Adidas Samba OG",
+    rating: 5,
+    date: "15 Nov 2026",
+    comment: "Model klasiknya gampang dipadukan buat outfit harian, bahan kulit sama suede-nya kelihatan rapi dan nyaman."
+  }
+];
+
+const REVIEWS_KEY = "rafshop7_reviews_v1";
+let reviews = [];
+
+function loadReviews() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "null");
+    reviews = Array.isArray(saved) && saved.length ? saved : [...defaultReviews];
+  } catch (e) {
+    reviews = [...defaultReviews];
+  }
+}
+
+function saveReviews() {
+  try {
+    localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderReviews() {
+  const listEl = document.getElementById("reviewsList");
+  const countEl = document.getElementById("reviewCount");
+  if (!listEl || !countEl) return;
+
+  countEl.textContent = reviews.length;
+  listEl.innerHTML = reviews.map(r => {
+    const num = Math.min(5, Math.max(1, Number(r.rating) || 5));
+    const stars = "★".repeat(num) + "☆".repeat(5 - num);
+    return `
+      <article class="review-item">
+        <div class="review-top">
+          <div>
+            <div class="review-author">${escapeHtml(r.name)}</div>
+            <div class="review-shoe">${escapeHtml(r.shoe)}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="review-stars" aria-label="Rating ${num} dari 5">${stars}</div>
+            <div class="review-date">${escapeHtml(r.date)}</div>
+          </div>
+        </div>
+        <p class="review-comment">${escapeHtml(r.comment)}</p>
+      </article>`;
+  }).join("");
+}
+
+function submitReview(event) {
+  event.preventDefault();
+  const nameInput = document.getElementById("reviewerName");
+  const shoeInput = document.getElementById("reviewerShoe");
+  const ratingInput = document.getElementById("reviewerRating");
+  const commentInput = document.getElementById("reviewerComment");
+
+  const name = nameInput.value.trim();
+  const shoe = shoeInput.value;
+  const rating = Number(ratingInput.value) || 5;
+  const comment = commentInput.value.trim();
+
+  if (!name || !comment) {
+    showToast("Isi nama dan komentar ulasan terlebih dahulu.");
+    return;
+  }
+
+  const today = new Date().toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+
+  reviews.unshift({ name, shoe, rating, date: today, comment });
+  saveReviews();
+  renderReviews();
+
+  nameInput.value = "";
+  commentInput.value = "";
+  ratingInput.value = "5";
+  showToast("✓ Terima kasih! Ulasan dari " + name + " sudah ditambahkan.");
+}
+
+function toggleMobileMenu() {
+  const nav = document.getElementById("mainNav");
+  const btn = document.getElementById("menuToggleBtn");
+  if (!nav || !btn) return;
+  const isOpen = nav.classList.toggle("open");
+  btn.textContent = isOpen ? "✕" : "☰";
+  btn.setAttribute("aria-expanded", String(isOpen));
+}
+
+function closeMobileMenu() {
+  const nav = document.getElementById("mainNav");
+  const btn = document.getElementById("menuToggleBtn");
+  if (!nav || !btn) return;
+  nav.classList.remove("open");
+  btn.textContent = "☰";
+  btn.setAttribute("aria-expanded", "false");
+}
+
+function setActiveNav(el) {
+  document.querySelectorAll("#mainNav a").forEach(a => a.classList.remove("active"));
+  if (el) el.classList.add("active");
+  closeMobileMenu();
+}
+
+document.addEventListener("click", function(e) {
+  const nav = document.getElementById("mainNav");
+  const btn = document.getElementById("menuToggleBtn");
+  if (nav && btn && nav.classList.contains("open") && !nav.contains(e.target) && !btn.contains(e.target)) {
+    closeMobileMenu();
+  }
+});
+
+function updateCatalogFloatVisibility() {
+  const floatBtn = document.getElementById("catalogCartFloat");
+  const catalogEl = document.getElementById("katalog");
+  if (!floatBtn || !catalogEl) return;
+
+  const rect = catalogEl.getBoundingClientRect();
+  const headerOffset = 90;
+  const inCatalog = rect.top <= (window.innerHeight - 120) && rect.bottom >= (headerOffset + 120);
+  floatBtn.classList.toggle("visible", inCatalog);
+}
+
+window.addEventListener("scroll", function() {
+  const sections = ["home", "katalog", "panduan", "ulasan", "kontak"];
+  let current = "home";
+  sections.forEach(id => {
+    const sec = document.getElementById(id);
+    if (sec && window.scrollY >= sec.offsetTop - 130) {
+      current = id;
+    }
+  });
+  document.querySelectorAll("#mainNav a").forEach(a => {
+    a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+  });
+  updateCatalogFloatVisibility();
+}, { passive: true });
+
+window.addEventListener("resize", updateCatalogFloatVisibility, { passive: true });
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    if (document.getElementById("authModal").style.display === "flex") closeAuthModal();
+    if (document.getElementById("imageModal").style.display === "flex") closeImageModal();
+  }
+});
+
+loadAuthData();
+renderFilteredProducts();
+updateCart();
+updateCatalogFloatVisibility();
+loadReviews();
+renderReviews();
+</script>
+</body>
+</html>
